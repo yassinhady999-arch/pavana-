@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Pavana Fried Chicken — Arabic RTL design system. All colors HSL. */
+
+@layer base {
+  :root {
+    --background: 40 30% 98%;
+    --foreground: 0 0% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+
+    /* Brand red (from logo) */
+    --primary: 0 84% 50%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 14 92% 55%;
+
+    /* Yellow accent (from logo) */
+    --secondary: 42 100% 55%;
+    --secondary-foreground: 0 0% 12%;
+
+    --muted: 30 25% 94%;
+    --muted-foreground: 0 0% 30%;
+
+    --accent: 36 100% 55%;
+    --accent-foreground: 0 0% 12%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 15% 86%;
+    --input: 30 15% 86%;
+    --ring: 0 84% 50%;
+
+    --radius: 1rem;
+
+    /* WhatsApp brand */
+    --whatsapp: 142 70% 42%;
+    --whatsapp-foreground: 0 0% 100%;
+
+    /* Category accent tints (light backgrounds with strong dark text for contrast) */
+    --cat-1-bg: 0 90% 96%;       --cat-1-fg: 0 80% 35%;
+    --cat-2-bg: 42 100% 92%;     --cat-2-fg: 30 90% 30%;
+    --cat-3-bg: 142 60% 92%;     --cat-3-fg: 142 70% 25%;
+    --cat-4-bg: 200 90% 94%;     --cat-4-fg: 210 80% 30%;
+    --cat-5-bg: 280 60% 95%;     --cat-5-fg: 280 60% 30%;
+    --cat-6-bg: 20 90% 94%;      --cat-6-fg: 14 80% 35%;
+    --cat-7-bg: 340 80% 95%;     --cat-7-fg: 340 70% 35%;
+    --cat-8-bg: 60 80% 92%;      --cat-8-fg: 35 80% 28%;
+    --cat-9-bg: 170 60% 92%;     --cat-9-fg: 170 70% 25%;
+
+    /* Gradients */
+    --gradient-fire: linear-gradient(135deg, hsl(0 84% 50%), hsl(14 92% 55%) 50%, hsl(36 100% 55%));
+    --gradient-fire-soft: linear-gradient(135deg, hsl(0 84% 45%), hsl(14 92% 50%));
+    --gradient-yellow: linear-gradient(180deg, hsl(45 100% 60%), hsl(36 100% 50%));
+    --gradient-radial-glow: radial-gradient(circle at 50% 0%, hsl(36 100% 55% / 0.35), transparent 60%);
+
+    /* Shadows */
+    --shadow-fire: 0 20px 50px -12px hsl(0 84% 40% / 0.5);
+    --shadow-card: 0 10px 30px -10px hsl(0 60% 20% / 0.18);
+    --shadow-glow: 0 0 40px hsl(36 100% 55% / 0.5);
+
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-weight: 800;
+  }
+}
+
+@layer utilities {
+  .bg-fire {
+    background-image: var(--gradient-fire);
+  }
+  .bg-fire-soft {
+    background-image: var(--gradient-fire-soft);
+  }
+  .bg-yellow-fire {
+    background-image: var(--gradient-yellow);
+  }
+  .text-fire {
+    background-image: var(--gradient-fire);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-fire {
+    box-shadow: var(--shadow-fire);
+  }
+  .shadow-card-soft {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 hsl(142 70% 45% / 0.6); }
+  50% { box-shadow: 0 0 0 16px hsl(142 70% 45% / 0); }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-out infinite; }
+.animate-fade-up { animation: fade-up 0.6s ease-out both; }
+.animate-slide-up { animation: slide-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
